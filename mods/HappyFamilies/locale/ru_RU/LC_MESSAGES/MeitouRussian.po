@@ -1,0 +1,100 @@
+msgid ""
+msgstr ""
+"Language: ru_RU\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "I think I'm pregnant..."
+msgstr "Кажется, я беременна…"
+
+msgid "Too soon since I last tried"
+msgstr "Ещё слишком рано"
+
+msgid "No space in squad"
+msgstr "В отряде нет места"
+
+msgid "Not adult"
+msgstr "Персонаж ещё не вырос"
+
+msgid "Father: "
+msgstr "Отец: "
+
+msgid "Mother: "
+msgstr "Мать: "
+
+msgid "Family Tree of "
+msgstr "Родословная персонажа "
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid " (Dead)"
+msgstr " (нет в живых)"
+
+msgid "No Children."
+msgstr "Детей нет."
+
+msgid "Children: "
+msgstr "Дети: "
+
+msgid "Head size"
+msgstr "Размер головы"
+
+msgid "Head shape"
+msgstr "Форма головы"
+
+msgid "Neck width"
+msgstr "Ширина шеи"
+
+msgid "Neck length"
+msgstr "длина шеи"
+
+msgid "Shoulder set"
+msgstr "Наклон плеч"
+
+msgid "Neck position"
+msgstr "Положение шеи"
+
+msgid "Leg length"
+msgstr "длина ноги"
+
+msgid "Arm bulk"
+msgstr "Большая часть"
+
+msgid "Legs bulk"
+msgstr "Большая ножка"
+
+msgid "Legs shape"
+msgstr "Форма ног"
+
+msgid "Breast size"
+msgstr "Размер груди"
+
+msgid "Breast height"
+msgstr "рост груди"
+
+msgid "Breast spacing"
+msgstr "Расстояние между грудями"
+
+msgid "Eyes shallowness"
+msgstr "Глаза неглубокие"
+
+msgid "Skin Tone"
+msgstr "Тон кожи"
+
+msgid "Pregnancy length (game hours)"
+msgstr "Срок беременности (игровые часы)"
+
+msgid "Applies to new pregnancies. Default 12 hours."
+msgstr "Для новых беременностей. По умолчанию 12 часов."
+
+msgid "Childhood length (game days)"
+msgstr "Длительность детства (игровые дни)"
+
+msgid "Applies to newborns. Default 10 days."
+msgstr "Для новорождённых. По умолчанию 10 дней."
+
+msgid "Family tree"
+msgstr "Родословная"
+
+msgid "in the load order; without them no child is possible"
+msgstr "в порядке нагрузки; без них ребенок невозможен"

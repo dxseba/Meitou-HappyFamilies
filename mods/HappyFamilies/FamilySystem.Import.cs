@@ -47,7 +47,7 @@ sealed partial class FamilySystem
         }
 
         if (links > 0 || _book.Pregnancies.Count > 0) context.Log($"original family data: {links} lineages ({ownMatched} own handles matched), "
-            + $"{_book.Pregnancies.Count} pregnancies");
+            + (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Беременностей: {_book.Pregnancies.Count}" : $"{_book.Pregnancies.Count} pregnancies"));
     }
 
     void ImportCharacter(World world, int slot, FcsRecord look, Dictionary<string, int> byHandle, ref int links, ref int ownMatched)

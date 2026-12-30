@@ -81,31 +81,31 @@ sealed partial class FamilySystem
             Try(world, slot, id, man);
         }
 
-        if (!any) Note(id, $"{cold.Name} is in bed with no man in the same bed (it holds {bed.Capacity})");
+        if (!any) Note(id, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{cold.Name} в постели без партнёра. Вместимость: {bed.Capacity}" : $"{cold.Name} is in bed with no man in the same bed (it holds {bed.Capacity})"));
     }
 
     void Try(World world, int slot, ulong id, int man)
     {
-        string couple = $"{world.Characters.Cold(slot)!.Name} and {world.Characters.Cold(man)!.Name}";
+        string couple = (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{world.Characters.Cold(slot)!.Name} и {world.Characters.Cold(man)!.Name}" : $"{world.Characters.Cold(slot)!.Name} and {world.Characters.Cold(man)!.Name}");
         if (CantHaveChild(world, slot, man) is { } reason)
         {
             // The wait after a failed try is logged when it starts.
             if (_book.NextTry.ContainsKey(id)) return;
 
-            Note(id, $"{couple}: no child possible: {reason}");
+            Note(id, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{couple}: зачатие невозможно. Причина: {reason}" : $"{couple}: no child possible: {reason}"));
             return;
         }
 
         if (Roll(world, id) <= Genetics.PregnancyChance)
         {
             Conceive(world, slot, id, man);
-            Note(id, $"{couple}: a pregnancy, the birth in {Genetics.PregnancyDays * 24:0.#} game hours");
+            Note(id, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{couple}: беременность. До родов осталось игровых часов: {Genetics.PregnancyDays * 24:0.#}" : $"{couple}: a pregnancy, the birth in {Genetics.PregnancyDays * 24:0.#} game hours"));
             return;
         }
 
         double wait = Genetics.RetryMin + Roll(world, id) * (Genetics.RetryMax - Genetics.RetryMin);
         _book.NextTry[id] = Today(world) + wait;
-        Note(id, $"{couple}: tried, no pregnancy; the next try in {wait * 24:0.#} game hours");
+        Note(id, (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{couple}: зачатие не удалось. До следующей попытки осталось игровых часов: {wait * 24:0.#}" : $"{couple}: tried, no pregnancy; the next try in {wait * 24:0.#} game hours"));
     }
 
     /// <summary>
@@ -131,7 +131,7 @@ sealed partial class FamilySystem
             StomachBefore = look.Get("Stomach", Genetics.StomachDefault),
             Father = Lasting(world, man),
         };
-        world.Post($"{world.Characters.NameOf(CurrentId(world, slot))} is pregnant. Birth expected in {Genetics.PregnancyDays * 24:0.#} game hours.");
+        world.Post((global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"{world.Characters.NameOf(CurrentId(world, slot))} беременна. До родов осталось игровых часов: {Genetics.PregnancyDays * 24:0.#}." : $"{world.Characters.NameOf(CurrentId(world, slot))} is pregnant. Birth expected in {Genetics.PregnancyDays * 24:0.#} game hours."));
     }
 
     /// <summary>
@@ -143,8 +143,8 @@ sealed partial class FamilySystem
         ulong m = Lasting(world, mother), f = Lasting(world, father);
         if (_book.NextTry.TryGetValue(m, out double next) && Today(world) < next) return "Too soon since I last tried";
         if (!RoomFor(world, world.Characters.Cold(mother)!)) return "No space in squad";
-        if (CantReproduce(world.Characters.Cold(mother)!) is { } why) return $"Mother cant reproduce ({why})";
-        if (CantReproduce(world.Characters.Cold(father)!) is { } whyNot) return $"Father cant reproduce ({whyNot})";
+        if (CantReproduce(world.Characters.Cold(mother)!) is { } why) return (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Мать не может иметь детей ({why})" : $"Mother cant reproduce ({why})");
+        if (CantReproduce(world.Characters.Cold(father)!) is { } whyNot) return (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Отец не может иметь детей ({whyNot})" : $"Father cant reproduce ({whyNot})");
         if (Child(m) || Child(f)) return "Not adult";
 
         return Ancestors(m, 4).Overlaps(Ancestors(f, 4)) ? "Related" : null;
@@ -176,8 +176,8 @@ sealed partial class FamilySystem
     string? CantReproduce(CharacterCold cold)
     {
         if (cold.Race is not { } race) return "no race";
-        if (!Genetics.Races.TryGetValue(race.StringId, out string? name)) return $"race {race.Name} ({race.StringId}) is not one the mod supports";
-        if (Template(name) is null) return $"no {Genetics.TemplatePrefix}{name} character: is the original HappyFamilies.mod active?";
+        if (!Genetics.Races.TryGetValue(race.StringId, out string? name)) return (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Мод не поддерживает расу {race.Name} ({race.StringId})" : $"race {race.Name} ({race.StringId}) is not one the mod supports");
+        if (Template(name) is null) return (global::Meitou.Localisation.Loc.Language.Code == "ru_RU" ? $"Не найден персонаж {Genetics.TemplatePrefix}{name}. Включён ли оригинальный HappyFamilies.mod?" : $"no {Genetics.TemplatePrefix}{name} character: is the original HappyFamilies.mod active?");
 
         return null;
     }

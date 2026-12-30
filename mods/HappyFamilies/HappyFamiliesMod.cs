@@ -14,6 +14,7 @@ public sealed class HappyFamiliesMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddTranslations("MeitouRussian");
         context.AddSettings(Genetics.Timing);
         context.AddSystem("families", _ => new FamilySystem(context), SystemAnchor.End);
 
