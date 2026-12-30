@@ -1,0 +1,9 @@
+{
+  "id": "dxseba.happyfamilies",
+  "version": "1.0.1",
+  "apiVersion": 2,
+  "assemblies": ["HappyFamilies.dll"],
+  "entry": "Meitou.HappyFamilies.HappyFamiliesMod",
+  "gameVersion": ">=0.37.0",
+  "replacesScripts": ["HappyFamilies"]
+}
